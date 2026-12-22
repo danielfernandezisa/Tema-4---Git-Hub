@@ -1,0 +1,69 @@
+<h1>Parte 5 · Ejercicios</h1>
+<p><em>Tema 4 · GitHub: el repositorio remoto</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Qué vas a hacer</strong></p><p>Subir el repositorio <code>nomina-git</code> a GitHub, escribir su README y practicar el ciclo <code>push</code> / <code>pull</code> / <code>clone</code>.</p></div>
+<h2>Ejercicio 5.1 · Crea el repositorio en GitHub</h2>
+<ol>
+<li>Crea un repositorio nuevo llamado <strong><code>nomina-git</code></strong>.</li>
+<li>Márcalo como <strong>Public</strong> (lo necesitaremos así en la parte 7).</li>
+<li><strong>No</strong> marques README, <code>.gitignore</code> ni licencia.</li>
+</ol>
+<h2>Ejercicio 5.2 · Conecta y sube</h2>
+<p>En la terminal, dentro de tu carpeta <code>nomina-git</code>:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git remote add origin https://github.com/TU-USUARIO/nomina-git.git
+git remote -v
+git push -u origin main
+</code></pre>
+<p>Si tu rama se llama <code>master</code>, antes ejecuta <code>git branch -M main</code>.</p>
+<p>Comprueba en GitHub que aparecen tus archivos y que la pestaña <strong>Commits</strong> muestra los <strong>9 commits</strong>.</p>
+<h2>Ejercicio 5.3 · Escribe el README</h2>
+<p>Crea un archivo <strong><code>README.md</code></strong> con, al menos:</p>
+<ol>
+<li>Un <strong>título</strong> (<code>#</code>) y una <strong>descripción</strong> de una o dos frases.</li>
+<li>Una sección <strong>Reglas de cálculo</strong> con una lista con viñetas (las horas extra, las retenciones y la ayuda familiar).</li>
+<li>Una sección <strong>Cómo ejecutar los tests</strong> con un bloque de código con <code>python -m unittest -v</code>.</li>
+<li>Una sección <strong>Ejemplos</strong> con una <strong>tabla</strong> de al menos 3 filas (entrada y resultado esperado). Usa resultados de tus tests.</li>
+<li>Una línea <strong>Autor</strong> con tu nombre.</li>
+</ol>
+<p>Luego:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git add README.md
+git commit -m &quot;Añade README&quot;
+git push
+</code></pre>
+<p>Comprueba en GitHub que el README se ve <strong>formateado</strong> en la página principal.</p>
+<h2>Ejercicio 5.4 · Edita desde la web y trae los cambios</h2>
+<ol>
+<li>Asegúrate de que no tienes commits sin subir (<code>git status</code> debe decir <em>Your branch is up to date</em>).</li>
+<li>En GitHub, abre <code>README.md</code>, pulsa el <strong>lápiz</strong> (editar), añade al final una línea como <code>Proyecto de Entornos de Desarrollo, 1º DAM.</code> y haz commit desde la web.</li>
+<li>En tu terminal, ejecuta <code>git log --oneline</code>. Todavía <strong>no</strong> aparece ese commit.</li>
+<li>Ejecuta <code>git pull</code> y vuelve a mirar <code>git log --oneline</code>. Ahora sí.</li>
+</ol>
+<h2>Ejercicio 5.5 · Clona tu repositorio</h2>
+<ol>
+<li>Sal de tu carpeta (<code>cd ..</code>) y clona:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git clone https://github.com/TU-USUARIO/nomina-git.git nomina-clon
+cd nomina-clon
+git log --oneline
+</code></pre>
+<ol start="2">
+<li>Comprueba que el historial es <strong>el mismo</strong> que el del repositorio original.</li>
+<li>Deja la carpeta <code>nomina-clon</code> por si haces el reto. Cuando termines, puedes borrarla (<strong>solo</strong> esa, no la original).</li>
+</ol>
+<h2>Reto (opcional) · Un <code>push</code> rechazado</h2>
+<ol>
+<li>En <code>nomina-clon</code>, crea un archivo <code>ideas.txt</code>, haz commit y <code>git push</code>.</li>
+<li>En tu carpeta <strong>original</strong> <code>nomina-git</code>, modifica <code>README.md</code>, haz commit y <code>git push</code>. Git lo <strong>rechazará</strong>.</li>
+<li>Soluciónalo con <code>git pull --no-edit</code> y después <code>git push</code>.</li>
+</ol>
+<h2>Ejercicio 5.6 · Preguntas</h2>
+<ol>
+<li>¿Qué diferencia hay entre <code>git clone</code> y <code>git pull</code>?</li>
+<li>¿Qué ocurre si dos personas hacen <code>push</code> a la vez a la misma rama?</li>
+<li>¿Qué información aparece en la página principal de un repositorio y cuál es la más importante para quien lo visita por primera vez?</li>
+</ol>
+<div style="background:#e6fcf5;border-left:5px solid #0ca678;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>📤 Qué entregar en Moodle</strong></p><ol>
+<li>La <strong>URL</strong> de tu repositorio <code>nomina-git</code> (público).</li>
+<li>Una captura de la pestaña <strong>Commits</strong> de GitHub.</li>
+<li>Las respuestas del ejercicio 5.6.</li>
+</ol></div>

@@ -1,0 +1,169 @@
+<h1>Parte 6 · Ramas y conflictos</h1>
+<p><em>Tema 4 · Apuntes</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Objetivos de esta parte</strong></p><ul>
+<li>Entender qué es una rama y para qué se usa.</li>
+<li>Crear ramas, cambiar entre ellas y fusionarlas.</li>
+<li>Resolver un conflicto de fusión.</li>
+</ul></div>
+<h2>1. ¿Qué es una rama?</h2>
+<p>Una <strong>rama</strong> (<em>branch</em>) es una línea de desarrollo independiente. Te permite trabajar en algo nuevo <strong>sin tocar</strong> la versión estable del proyecto.</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>main:        A ── B ── C ───────────── F
+                        \           /
+mi-rama:                 D ── E ────
+</code></pre>
+<p>Cada commit apunta al anterior, y una rama es simplemente <strong>un nombre que señala un commit</strong>. Por eso crear una rama es instantáneo y barato.</p>
+<p>La rama principal se llama <strong><code>main</code></strong>. La regla de oro es que <strong><code>main</code> siempre debe funcionar</strong>: lo nuevo se prueba en otra rama y solo se incorpora cuando está listo.</p>
+<p>Para qué sirven las ramas:</p>
+<ul>
+<li><strong>Desarrollo en paralelo</strong>: dos personas trabajan en cosas distintas a la vez.</li>
+<li><strong>Aislar funcionalidades</strong>: cada mejora o arreglo va en su rama.</li>
+<li><strong>Experimentar</strong>: si sale mal, borras la rama y no ha pasado nada.</li>
+<li><strong>Mantener una versión estable</strong> en <code>main</code>.</li>
+</ul>
+<h2>2. Comandos de ramas</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Quiero...</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver las ramas (la actual lleva <code>*</code>)</td>
+<td><code>git branch</code></td>
+</tr>
+<tr>
+<td>Crear una rama <strong>y moverme a ella</strong></td>
+<td><code>git switch -c nombre-rama</code></td>
+</tr>
+<tr>
+<td>Cambiar a otra rama existente</td>
+<td><code>git switch nombre-rama</code></td>
+</tr>
+<tr>
+<td>Fusionar otra rama en la actual</td>
+<td><code>git merge nombre-rama</code></td>
+</tr>
+<tr>
+<td>Borrar una rama ya fusionada</td>
+<td><code>git branch -d nombre-rama</code></td>
+</tr>
+<tr>
+<td>Borrar una rama aunque no esté fusionada</td>
+<td><code>git branch -D nombre-rama</code></td>
+</tr>
+<tr>
+<td>Crear una rama desde un commit concreto</td>
+<td><code>git branch nombre-rama &lt;hash&gt;</code></td>
+</tr>
+<tr>
+<td>Renombrar la rama actual</td>
+<td><code>git branch -m nuevo-nombre</code></td>
+</tr>
+<tr>
+<td>Ver las diferencias entre dos ramas</td>
+<td><code>git diff rama1 rama2</code></td>
+</tr>
+<tr>
+<td>Ver el historial con forma de árbol</td>
+<td><code>git log --oneline --graph --all</code></td>
+</tr>
+<tr>
+<td>Subir una rama al remoto</td>
+<td><code>git push -u origin nombre-rama</code></td>
+</tr>
+<tr>
+<td>Traer los cambios de una rama remota</td>
+<td><code>git pull origin nombre-rama</code></td>
+</tr>
+</tbody>
+</table>
+<div style="background:#e7f1ff;border-left:5px solid #0d6efd;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>ℹ️ <code>switch</code> y <code>checkout</code></strong></p><p><code>git switch</code> es el comando moderno para cambiar de rama. En muchos tutoriales verás <code>git checkout nombre-rama</code>, que hace lo mismo (y <code>git checkout -b nombre-rama</code> = <code>git switch -c nombre-rama</code>). Conviene que reconozcas los dos.</p></div>
+<p><strong>Nombres de rama:</strong> cortos, en minúsculas y con guiones: <code>docstring</code>, <code>mejora-readme</code>, <code>arregla-limite-2000</code>. Que se entienda qué hace.</p>
+<p><strong>Cuidado con el cambio de rama:</strong> al cambiar de rama, los archivos de tu carpeta cambian para reflejar esa rama. Si tienes cambios sin guardar, haz commit antes (o Git te avisará).</p>
+<h2>3. Fusionar ramas (<code>merge</code>)</h2>
+<p>Para traer el trabajo de una rama a <code>main</code>:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch main
+git merge nombre-rama
+</code></pre>
+<p>Hay dos casos:</p>
+<p><strong>a) Avance rápido (<em>fast-forward</em>).</strong> Si <code>main</code> no ha cambiado desde que creaste la rama, Git simplemente "adelanta" <code>main</code>. No hay commit de fusión.</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>Antes:    A ── B  (main)
+                \
+                 C ── D  (mi-rama)
+
+Después:  A ── B ── C ── D  (main y mi-rama)
+</code></pre>
+<p><strong>b) Fusión con commit de fusión.</strong> Si <code>main</code> también ha avanzado, Git crea un <strong>commit de fusión</strong> que une las dos historias.</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>          A ── B ── E ──── M  (main)
+                \         /
+                 C ── D ──   (mi-rama)
+</code></pre>
+<h2>4. Conflictos de fusión</h2>
+<p>Git sabe combinar solos los cambios si se hacen en <strong>sitios distintos</strong>. Pero si en las dos ramas se cambia <strong>la misma zona de un archivo</strong>, no puede decidir cuál es la buena. Eso es un <strong>conflicto</strong>. No es un error: es Git pidiéndote que decidas tú.</p>
+<p>Al fusionar verás algo así:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>Auto-merging nomina.py
+CONFLICT (content): Merge conflict in nomina.py
+Automatic merge failed; fix conflicts and then commit the result.
+</code></pre>
+<p>Y dentro del archivo, Git marca la zona:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>def calcular_nomina(horas, tarifa, tiene_hijos):
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    # Calcula el sueldo neto de un trabajador
+=======
+    &quot;&quot;&quot;Devuelve el sueldo neto mensual.&quot;&quot;&quot;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; docstring
+    if horas &lt;= 160:
+</code></pre>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Marca</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td>
+<td>Empieza la versión de <strong>tu rama actual</strong> (la que recibe la fusión)</td>
+</tr>
+<tr>
+<td><code>=======</code></td>
+<td>Separador</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; docstring</code></td>
+<td>Termina la versión de la <strong>rama que traes</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Cómo se resuelve, paso a paso</h3>
+<ol>
+<li><code>git status</code> te lista los archivos en conflicto (marcados como <code>UU</code> / <em>both modified</em>).</li>
+<li>Abre el archivo. VS Code muestra los botones: <strong>Accept Current Change</strong> (la tuya), <strong>Accept Incoming Change</strong> (la de la otra rama), <strong>Accept Both Changes</strong> (las dos) y <strong>Compare Changes</strong>.</li>
+<li>Decide qué debe quedar y <strong>borra las marcas</strong> <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>. El archivo debe quedar como código normal.</li>
+<li>Ejecuta los <strong>tests</strong> para comprobar que todo funciona.</li>
+<li><code>git add archivo</code> (le dices a Git que ya está resuelto).</li>
+<li><code>git commit -m "Fusiona la rama ..."</code>.</li>
+</ol>
+<p>Si te asustas y quieres volver al estado anterior a la fusión:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git merge --abort
+</code></pre>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Para que haya menos conflictos</strong></p><ul>
+<li>Haz ramas <strong>pequeñas</strong> y de <strong>vida corta</strong>.</li>
+<li>Trae a menudo los cambios de <code>main</code> a tu rama.</li>
+<li>Comunícate con tu equipo: si dos personas editan lo mismo, habrá conflicto.</li>
+</ul></div>
+<h2>5. Ramas y remoto</h2>
+<p>Las ramas se crean <strong>en local</strong>. Para que existan en GitHub hay que subirlas:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git push -u origin nombre-rama
+</code></pre>
+<p>En GitHub, el desplegable de ramas (arriba a la izquierda del listado de archivos) te deja verlas. En tu repositorio local, las ramas del remoto aparecen como <code>origin/nombre-rama</code>. Para borrar una rama del remoto: <code>git push origin --delete nombre-rama</code>.</p>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Comprueba lo que has aprendido</strong></p><ol>
+<li>¿Qué es una rama y para qué la usarías?</li>
+<li>¿Qué hace <code>git switch -c arregla-error</code>?</li>
+<li>¿Cuándo se produce un conflicto? ¿Es un error de Git?</li>
+<li>Explica los seis pasos para resolver un conflicto.</li>
+</ol></div>

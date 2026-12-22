@@ -1,0 +1,89 @@
+<h1>Parte 3 · Ejercicios</h1>
+<p><em>Tema 4 · Flujo de trabajo local: init, add y commit</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Qué vas a hacer</strong></p><p>Vas a empezar el historial del proyecto <strong><code>nomina</code></strong> (el mismo del examen del Tema 3). Cada arreglo de los errores será <strong>un commit</strong>, así tendrás un historial real.</p></div>
+<h2>Material</h2>
+<p>Descarga de Moodle los dos archivos y colócalos en la carpeta <code>nomina-git</code>:</p>
+<ul>
+<li><code>nomina.py</code> (con los errores del examen)</li>
+<li><code>test_nomina.py</code> (los tests)</li>
+</ul>
+<h2>Ejercicio 3.1 · Crea el repositorio</h2>
+<p>En la terminal, dentro de <code>nomina-git</code>:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git init
+git status
+</code></pre>
+<p>Fíjate en que <code>nomina.py</code> y <code>test_nomina.py</code> aparecen como <strong>sin seguimiento</strong> (<em>untracked</em>).</p>
+<h2>Ejercicio 3.2 · Cinco commits</h2>
+<p>Sigue este guion <strong>en orden</strong>. En cada paso, antes de hacer el commit, ejecuta <code>git status</code> y (si has cambiado código) <code>git diff</code>.</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Commit</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Qué haces</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Mensaje sugerido</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Resultado de <code>python -m unittest</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>git add nomina.py</code></td>
+<td><code>Añade nomina.py con la función calcular_nomina</code></td>
+<td>(aún no hay tests)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>git add test_nomina.py</code></td>
+<td><code>Añade test_nomina.py</code></td>
+<td><code>FAILED (failures=10)</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>En <code>nomina.py</code> cambia <code>extra = horas - 161</code> por <code>extra = horas - 160</code></td>
+<td><code>Corrige las horas extra (160 en vez de 161)</code></td>
+<td><code>FAILED (failures=7)</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cambia <code>if bruto &gt; 2000:</code> por <code>if bruto &gt;= 2000:</code></td>
+<td><code>Corrige el límite de la retención del 20 %</code></td>
+<td><code>FAILED (failures=6)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cambia <code>neto = neto + 5</code> por <code>neto = neto + 50</code></td>
+<td><code>Corrige la ayuda familiar (50 euros)</code></td>
+<td><code>OK</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pasos para los commits 3, 4 y 5 (los de cambiar código):</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash"># 1. edita y guarda nomina.py
+git diff                              # mira el cambio
+python -m unittest                    # (en Windows también: py -m unittest)
+git commit -am &quot;Corrige las horas extra (160 en vez de 161)&quot;
+</code></pre>
+<div style="background:#e7f1ff;border-left:5px solid #0d6efd;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>ℹ️ Pistas</strong></p><ul>
+<li>El número de tests que fallan debe <strong>coincidir</strong> con la columna de la derecha. Si no coincide, revisa que has hecho exactamente un cambio por commit.</li>
+<li>En el commit 2 es normal que fallen tests: el código tiene errores. Estás guardando el estado real del proyecto.</li>
+</ul></div>
+<h2>Ejercicio 3.3 · Mira el historial</h2>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git log --oneline
+git log
+git show HEAD~2
+</code></pre>
+<p><code>git show HEAD~2</code> te enseña el commit número 3 (dos commits antes del último). Localiza el <code>-</code> y el <code>+</code> del cambio.</p>
+<p>Si tu rama se llama <code>master</code>, renómbrala con <code>git branch -M main</code>.</p>
+<h2>Ejercicio 3.4 · Preguntas</h2>
+<ol>
+<li>Cuando haces <code>git add nomina.py</code>, ¿en qué zona está el archivo? ¿Y después de <code>git commit</code>?</li>
+<li>Modifica <code>nomina.py</code> (por ejemplo, añade un comentario) <strong>sin</strong> hacer <code>git add</code>. ¿Qué dice <code>git status</code>? Después deshaz el cambio como puedas (lo veremos en la siguiente parte, no pasa nada si aún no sabes).</li>
+<li>Si ejecutas los tests, aparece una carpeta <code>__pycache__</code> y <code>git status</code> la muestra como "sin seguimiento". ¿Crees que deberíamos subirla al historial? ¿Por qué?</li>
+</ol>
+<div style="background:#e6fcf5;border-left:5px solid #0ca678;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>📤 Qué entregar en Moodle</strong></p><ol>
+<li>La salida de <code>git log --oneline</code> (deben verse <strong>5 commits</strong>).</li>
+<li>La salida de <code>python -m unittest</code> del estado final (<code>OK</code>).</li>
+<li>La salida de <code>git show HEAD~2</code> (el commit 3).</li>
+<li>Las respuestas del ejercicio 3.4.</li>
+</ol></div>

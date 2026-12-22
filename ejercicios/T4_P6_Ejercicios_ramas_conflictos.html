@@ -1,0 +1,109 @@
+<h1>Parte 6 · Ejercicios</h1>
+<p><em>Tema 4 · Ramas y conflictos</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Qué vas a hacer</strong></p><p>Trabajar con ramas en <code>nomina-git</code>: una fusión sencilla, un conflicto provocado a propósito y algunos comandos útiles de ramas.</p></div>
+<p>Antes de empezar, comprueba que estás en <code>main</code>, sin cambios pendientes y con todo subido: <code>git status</code> debe decir <em>working tree clean</em> y <em>up to date with 'origin/main'</em>. Si no, haz <code>git pull</code> y/o <code>git push</code>.</p>
+<h2>Ejercicio 6.1 · Tu primera rama (fusión por avance rápido)</h2>
+<ol>
+<li>Crea la rama y entra en ella:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch -c mejora-readme
+</code></pre>
+<ol start="2">
+<li>Añade al final de <code>README.md</code> una sección <code>## Ramas</code> con una frase sobre para qué sirven las ramas. Guarda.</li>
+<li>Haz commit: <code>Añade sección Ramas al README</code>.</li>
+<li>Vuelve a <code>main</code> y abre <code>README.md</code>: la sección <strong>no está</strong> (está solo en la otra rama).</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch main
+</code></pre>
+<ol start="5">
+<li>Fusiona y borra la rama:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git merge mejora-readme
+git branch -d mejora-readme
+</code></pre>
+<p>Git debe decir <strong>Fast-forward</strong>. Mira <code>git log --oneline</code>.</p>
+<h2>Ejercicio 6.2 · Un conflicto</h2>
+<p>Vas a provocar un conflicto tocando <strong>la misma zona</strong> en dos ramas.</p>
+<ol>
+<li>Crea la rama <code>docstring</code>:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch -c docstring
+</code></pre>
+<ol start="2">
+<li>En <code>nomina.py</code>, <strong>justo debajo</strong> de la línea <code>def calcular_nomina(...)</code>, añade esta línea con 4 espacios de sangría:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-python">    &quot;&quot;&quot;Devuelve el sueldo neto mensual.&quot;&quot;&quot;
+</code></pre>
+<ol start="3">
+<li>Guarda, ejecuta los tests (<code>OK</code>) y haz commit: <code>Añade docstring a calcular_nomina</code>.</li>
+<li>Vuelve a <code>main</code> (<code>git switch main</code>). <strong>En <code>main</code></strong>, justo debajo de la misma línea <code>def</code>, añade:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-python">    # Calcula el sueldo neto de un trabajador
+</code></pre>
+<ol start="5">
+<li>Guarda y haz commit: <code>Añade comentario a calcular_nomina</code>.</li>
+<li>Fusiona la otra rama:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git merge docstring
+</code></pre>
+<ol start="7">
+<li>¡Conflicto! Resuélvelo siguiendo los pasos de los apuntes. El resultado final debe quedar <strong>con las dos líneas</strong> (primero el docstring y después el comentario), sin marcas:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-python">def calcular_nomina(horas, tarifa, tiene_hijos):
+    &quot;&quot;&quot;Devuelve el sueldo neto mensual.&quot;&quot;&quot;
+    # Calcula el sueldo neto de un trabajador
+    if horas &lt;= 160:
+</code></pre>
+<ol start="8">
+<li>Ejecuta los tests (<code>OK</code>), después:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git add nomina.py
+git commit -m &quot;Fusiona la rama docstring&quot;
+git log --oneline --graph
+</code></pre>
+<p>Debe verse el <strong>dibujo del árbol</strong> con la bifurcación y el commit de fusión.</p>
+<ol start="9">
+<li>Sube todo: <code>git push</code>.</li>
+</ol>
+<h2>Ejercicio 6.3 · Más comandos de ramas</h2>
+<ol>
+<li>Crea una rama a partir de un commit antiguo (usa el hash de un commit de <code>git log --oneline</code>, por ejemplo el de hace 2 commits):</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git branch prueba HEAD~2
+git branch
+</code></pre>
+<ol start="2">
+<li>Compara <code>main</code> con esa rama:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git diff main prueba --stat
+</code></pre>
+<ol start="3">
+<li>Renómbrala y bórrala:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git branch -m prueba prueba2
+git branch -D prueba2
+</code></pre>
+<h2>Ejercicio 6.4 · Sube una rama a GitHub</h2>
+<ol>
+<li>Crea la rama <code>nueva-funcion</code>, añade en <code>README.md</code> una línea cualquiera y haz commit.</li>
+<li>Súbela:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git push -u origin nueva-funcion
+</code></pre>
+<ol start="3">
+<li>En GitHub, despliega el selector de ramas y comprueba que existe. Vuelve a <code>main</code> en local (<code>git switch main</code>).</li>
+</ol>
+<h2>Ejercicio 6.5 · Preguntas</h2>
+<ol>
+<li>En el ejercicio 6.1 la fusión fue <em>fast-forward</em> y en el 6.2 no. ¿Por qué?</li>
+<li>¿Qué significan las marcas <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code>, <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; docstring</code>?</li>
+<li>Si en el paso 7 hubieras decidido que no quieres fusionar, ¿qué comando usarías?</li>
+<li>¿Por qué es buena idea ejecutar los tests después de resolver un conflicto?</li>
+</ol>
+<div style="background:#e6fcf5;border-left:5px solid #0ca678;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>📤 Qué entregar en Moodle</strong></p><ol>
+<li>La salida de <code>git log --oneline --graph</code> (con la fusión visible).</li>
+<li>Una <strong>captura</strong> del archivo <code>nomina.py</code> con las marcas de conflicto <strong>antes</strong> de resolverlo (hazla en el paso 7).</li>
+<li>La URL de tu repositorio (se debe ver la rama <code>nueva-funcion</code>).</li>
+<li>Las respuestas del ejercicio 6.5.</li>
+</ol></div>

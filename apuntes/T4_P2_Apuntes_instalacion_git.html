@@ -1,0 +1,140 @@
+<h1>Parte 2 · Instalación y configuración de Git</h1>
+<p><em>Tema 4 · Apuntes</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Objetivos de esta parte</strong></p><ul>
+<li>Instalar Git y comprobar que funciona.</li>
+<li>Manejar lo básico de la terminal.</li>
+<li>Configurar tu identidad en Git y entender cómo te identificas ante GitHub.</li>
+</ul></div>
+<h2>1. Instalar Git</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Sistema</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Cómo se instala</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Descarga el instalador desde <a href="https://git-scm.com/downloads">git-scm.com/downloads</a> y ejecútalo. Puedes dejar <strong>casi todas las opciones por defecto</strong>. Si te pregunta por el editor, elige <strong>Visual Studio Code</strong>.</td>
+</tr>
+<tr>
+<td><strong>Linux (Ubuntu/Debian)</strong></td>
+<td><code>sudo apt install git</code></td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td><code>xcode-select --install</code> (o <code>brew install git</code> si usas Homebrew)</td>
+</tr>
+</tbody>
+</table>
+<p>Para comprobar que está instalado, abre una <strong>terminal</strong> y escribe:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git --version
+</code></pre>
+<p>Debe salir algo como <code>git version 2.43.0</code> (el número puede ser distinto).</p>
+<div style="background:#fff4e5;border-left:5px solid #fd7e14;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⚠️ Si ya tenías la terminal abierta</strong></p><p>Después de instalar Git, <strong>cierra y vuelve a abrir</strong> VS Code o la terminal. Si no, no reconocerá el comando <code>git</code>.</p></div>
+<h2>2. Un poco de terminal</h2>
+<p>Git se usa sobre todo desde la <strong>terminal</strong> (también llamada consola o línea de comandos). En VS Code la tienes integrada: menú <strong>Terminal → Nueva terminal</strong> (atajo <code>Ctrl + ñ</code> o <code>Ctrl + `</code>).</p>
+<p>Cuatro comandos que necesitas:</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Comando</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Muestra en qué carpeta estás</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>Lista los archivos de la carpeta (en Windows también vale <code>dir</code>)</td>
+</tr>
+<tr>
+<td><code>cd carpeta</code></td>
+<td>Entra en una carpeta. <code>cd ..</code> sube un nivel</td>
+</tr>
+<tr>
+<td><code>mkdir nombre</code></td>
+<td>Crea una carpeta nueva</td>
+</tr>
+</tbody>
+</table>
+<p>La terminal <strong>siempre trabaja sobre una carpeta</strong>: antes de usar Git, comprueba con <code>pwd</code> que estás en la carpeta de tu proyecto.</p>
+<h2>3. Presentarte a Git (se hace una sola vez)</h2>
+<p>Cada commit lleva el <strong>nombre y el correo</strong> de quien lo hizo, así que Git necesita saber quién eres:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git config --global user.name &quot;Nombre Apellido&quot;
+git config --global user.email &quot;tucorreo@ejemplo.com&quot;
+</code></pre>
+<ul>
+<li>Usa el <strong>mismo correo que tu cuenta de GitHub</strong> para que tus commits aparezcan asociados a tu perfil. (GitHub también ofrece un correo privado "noreply" en <em>Settings → Emails</em> si no quieres mostrar el tuyo.)</li>
+</ul>
+<p>Tres ajustes más que nos ahorrarán problemas durante el tema:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git config --global init.defaultBranch main
+git config --global pull.rebase false
+git config --global core.editor &quot;code --wait&quot;
+</code></pre>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Ajuste</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init.defaultBranch main</code></td>
+<td>Los repositorios nuevos empiezan con la rama <code>main</code> (el nombre actual en GitHub; antes era <code>master</code>)</td>
+</tr>
+<tr>
+<td><code>pull.rebase false</code></td>
+<td>Hace que <code>git pull</code> combine los cambios con el método estándar (<em>merge</em>) y evita un error al sincronizar</td>
+</tr>
+<tr>
+<td><code>core.editor "code --wait"</code></td>
+<td>Cuando Git necesite que escribas un mensaje, usará VS Code en lugar de Vim</td>
+</tr>
+</tbody>
+</table>
+<p>Para ver tu configuración:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git config --global --list
+git config user.name
+</code></pre>
+<div style="background:#e7f1ff;border-left:5px solid #0d6efd;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>ℹ️ ¿Qué significa <code>--global</code>?</strong></p><p>Con <code>--global</code> el ajuste vale para <strong>todos</strong> tus repositorios (se guarda en tu usuario). Sin <code>--global</code>, el ajuste vale solo para el repositorio donde estás.</p></div>
+<h2>4. Cómo te identificas ante GitHub</h2>
+<p>Cuando subas código a GitHub (<code>git push</code>), GitHub tiene que saber que eres tú. <strong>Desde 2021 ya no se puede usar la contraseña</strong> de tu cuenta desde Git. Hay tres formas:</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Método</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git Credential Manager</strong> (HTTPS)</td>
+<td>Viene con Git para Windows y macOS. La <strong>primera vez</strong> que hagas <code>push</code> se abre el navegador, inicias sesión en GitHub y queda guardado. <strong>Es el que usaremos.</strong></td>
+</tr>
+<tr>
+<td><strong>Token personal</strong> (PAT)</td>
+<td>Una "contraseña" larga generada desde GitHub que pegas en lugar de tu contraseña</td>
+</tr>
+<tr>
+<td><strong>Clave SSH</strong></td>
+<td>Un par de claves que generas; más cómodo a largo plazo, pero más pasos</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#fdeaea;border-left:5px solid #dc3545;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⛔ Nunca compartas ni subas credenciales</strong></p><p>Un token, una contraseña o una clave <strong>nunca</strong> se pegan en el código, ni en un chat, ni se suben a un repositorio. Si crees que se ha filtrado uno, bórralo desde GitHub (<em>Settings → Developer settings</em>) y crea otro.</p></div>
+<h2>5. Git dentro de VS Code</h2>
+<p>VS Code incluye un panel de Git (icono de ramas en la barra izquierda, atajo <code>Ctrl + Mayús + G</code>) con el que puedes preparar archivos, hacer commits y ver diferencias con el ratón.</p>
+<p>Durante este tema vamos a usar <strong>la terminal</strong>, porque así entiendes lo que está pasando de verdad. Cuando lo domines, el panel te dará comodidad.</p>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Comprueba lo que has aprendido</strong></p><ol>
+<li>¿Qué comando te dice qué versión de Git tienes instalada?</li>
+<li>¿Para qué sirve <code>git config --global user.name</code>?</li>
+<li>¿Qué diferencia hay entre ejecutar <code>git config</code> con <code>--global</code> y sin él?</li>
+<li>¿Por qué no puedes usar la contraseña de GitHub para hacer <code>push</code>? ¿Qué método usaremos?</li>
+</ol></div>

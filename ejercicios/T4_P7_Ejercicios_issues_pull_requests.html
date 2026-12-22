@@ -1,0 +1,66 @@
+<h1>Parte 7 · Ejercicios</h1>
+<p><em>Tema 4 · Colaboración: Issues y Pull Requests</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Qué vas a hacer</strong></p><p>Colaborar con un compañero: cada uno propone una mejora en el repositorio del otro mediante un issue y un Pull Request, y la revisa.</p></div>
+<p>Trabajáis <strong>por parejas</strong>: una persona es <strong>A</strong> y otra <strong>B</strong>. Después <strong>cambiáis los roles</strong> y repetís. Vuestros repositorios <code>nomina-git</code> deben ser <strong>públicos</strong>.</p>
+<div style="background:#e7f1ff;border-left:5px solid #0d6efd;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>ℹ️ Si no tienes pareja</strong></p><p>Haz el ejercicio <strong>tú solo en tu repositorio</strong>: abre un issue en tu repo, crea la rama, abre el PR hacia tu propio <code>main</code> y fusiónalo tú. Salta el paso del fork.</p></div>
+<h2>Ejercicio 7.1 · B abre un issue en el repositorio de A</h2>
+<ol>
+<li>B entra en el repositorio <code>nomina-git</code> de A (intercambiad las URL) y abre la pestaña <strong>Issues → New issue</strong>.</li>
+<li>Título: <code>Falta la sección de requisitos en el README</code>.</li>
+<li>Descripción: explica qué falta y qué esperarías ver (versión de Python, cómo ejecutar los tests).</li>
+<li>Pulsa <strong>Submit new issue</strong>. Apunta su número (probablemente <code>#1</code>).</li>
+<li>A (dueño) añade la etiqueta <strong>documentation</strong> al issue.</li>
+</ol>
+<h2>Ejercicio 7.2 · B hace el fork y propone el cambio</h2>
+<ol>
+<li>B pulsa <strong>Fork</strong> en el repositorio de A y crea el fork.</li>
+<li>B <strong>clona su fork</strong> (la URL tiene el usuario de B):</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git clone https://github.com/USUARIO-DE-B/nomina-git.git nomina-de-a
+cd nomina-de-a
+</code></pre>
+<ol start="3">
+<li>Crea una rama y haz el cambio:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch -c readme-requisitos
+</code></pre>
+<p>Añade al <code>README.md</code> una sección <code>## Requisitos</code> (versión de Python, cómo ejecutar los tests).</p>
+<ol start="4">
+<li>Commit y subida:</li>
+</ol>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git add README.md
+git commit -m &quot;Añade sección Requisitos al README (#1)&quot;
+git push -u origin readme-requisitos
+</code></pre>
+<ol start="5">
+<li>En GitHub, pulsa <strong>Compare &amp; pull request</strong>. Comprueba que el PR va <strong>hacia el repositorio de A</strong> (rama <code>main</code>).</li>
+<li>Título: <code>Añade sección Requisitos al README</code>. En la descripción explica qué has hecho y escribe <strong><code>Closes #1</code></strong> (usa el número real del issue).</li>
+<li>Pulsa <strong>Create pull request</strong>.</li>
+</ol>
+<h2>Ejercicio 7.3 · A revisa el PR</h2>
+<ol>
+<li>A abre la pestaña <strong>Pull requests</strong> y entra en el PR de B.</li>
+<li>En <strong>Files changed</strong>, comenta <strong>una línea</strong> concreta con una sugerencia o una pregunta. Termina la revisión con <strong>Request changes</strong> (o <strong>Comment</strong>).</li>
+<li>B responde haciendo <strong>otro commit en la misma rama</strong> y subiéndolo (<code>git push</code>). El PR se actualiza solo.</li>
+<li>A vuelve a revisar y pulsa <strong>Approve</strong>.</li>
+<li>A pulsa <strong>Merge pull request → Confirm merge</strong>.</li>
+<li>Comprueba que el <strong>issue #1 se ha cerrado</strong> solo.</li>
+</ol>
+<h2>Ejercicio 7.4 · A trae los cambios</h2>
+<p>En su carpeta <code>nomina-git</code> local:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git switch main
+git pull
+git log --oneline --graph
+</code></pre>
+<p>Debe aparecer el commit de B y el commit de fusión del PR.</p>
+<h2>Ejercicio 7.5 · Cambio de roles</h2>
+<p>Repetid los ejercicios 7.1 a 7.4 intercambiando los papeles. El contenido del cambio puede ser otro (por ejemplo, un ejemplo nuevo en la tabla del README o una sección "Autor").</p>
+<h2>Ejercicio 7.6 · Reflexión</h2>
+<p>En 4-5 líneas: ¿qué comentario de revisión recibiste, qué cambiaste a raíz de él y qué te ha parecido este flujo comparado con editar el archivo directamente?</p>
+<div style="background:#e6fcf5;border-left:5px solid #0ca678;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>📤 Qué entregar en Moodle (cada alumno)</strong></p><ol>
+<li>La <strong>URL del issue</strong> que abriste (cerrado).</li>
+<li>La <strong>URL del Pull Request</strong> que enviaste (fusionado).</li>
+<li>La <strong>URL del Pull Request</strong> que revisaste.</li>
+<li>La reflexión del ejercicio 7.6.</li>
+</ol></div>

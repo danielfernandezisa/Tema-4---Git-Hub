@@ -1,0 +1,139 @@
+<h1>Parte 3 · Flujo de trabajo local: init, add y commit</h1>
+<p><em>Tema 4 · Apuntes</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Objetivos de esta parte</strong></p><ul>
+<li>Crear un repositorio y entender las tres zonas de Git.</li>
+<li>Hacer commits con <code>git add</code> y <code>git commit</code>.</li>
+<li>Consultar el historial y los cambios con <code>git status</code>, <code>git log</code> y <code>git diff</code>.</li>
+<li>Escribir buenos mensajes de commit.</li>
+</ul></div>
+<h2>1. El repositorio</h2>
+<p>Un <strong>repositorio</strong> es una carpeta de tu proyecto en la que Git lleva el historial. Para convertir una carpeta normal en repositorio:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git init
+</code></pre>
+<p>Esto crea dentro una carpeta <strong>oculta</strong> llamada <code>.git</code>, que es donde Git guarda todo el historial. <strong>No la toques ni la borres</strong>: si la borras, pierdes el historial (los archivos del proyecto no se pierden).</p>
+<h2>2. Las tres zonas de Git</h2>
+<p>Esta es la idea más importante del tema. Tus archivos pasan por tres zonas:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code> Directorio de trabajo      Área de preparación        Repositorio
+   (working directory)         (staging area)          (historial)
+ ┌──────────────────┐  git add  ┌─────────────┐ git commit ┌───────────────┐
+ │ Los archivos que │ ────────► │ Lo que vas  │ ─────────► │ Commits       │
+ │ editas           │           │ a guardar   │            │ guardados     │
+ └──────────────────┘           └─────────────┘            └───────────────┘
+</code></pre>
+<p><strong>Analogía de la maleta:</strong> el directorio de trabajo es tu habitación con todas tus cosas. El área de preparación es la maleta abierta: con <code>git add</code> decides qué metes. El commit es cerrar la maleta y ponerle una etiqueta con la fecha y una descripción.</p>
+<p>Esto te permite elegir <strong>exactamente qué cambios</strong> van en cada commit.</p>
+<h2>3. Estados de un archivo</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Estado</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sin seguimiento</strong> (<em>untracked</em>)</td>
+<td>Git ve el archivo pero todavía no lo gestiona</td>
+</tr>
+<tr>
+<td><strong>Modificado</strong> (<em>modified</em>)</td>
+<td>Estaba guardado en un commit y lo has cambiado</td>
+</tr>
+<tr>
+<td><strong>Preparado</strong> (<em>staged</em>)</td>
+<td>Está en el área de preparación, listo para el próximo commit</td>
+</tr>
+<tr>
+<td><strong>Confirmado</strong> (<em>committed</em>)</td>
+<td>Está guardado en el historial y sin cambios</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Los comandos básicos</h2>
+<h3><code>git status</code> — ¿cómo estoy?</h3>
+<p>Es el comando que <strong>más vas a usar</strong>. Te dice qué archivos están sin seguimiento, modificados o preparados. Ejecútalo siempre que dudes.</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git status
+</code></pre>
+<p>Ejemplo de salida cuando tienes un archivo nuevo:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>On branch main
+No commits yet
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+        nomina.py
+</code></pre>
+<h3><code>git add</code> — preparar cambios</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git add nomina.py        # prepara un archivo concreto
+git add .                # prepara todo lo que haya cambiado en la carpeta
+</code></pre>
+<h3><code>git commit</code> — guardar una versión</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git commit -m &quot;Añade nomina.py con la función calcular_nomina&quot;
+</code></pre>
+<p>La opción <code>-m</code> es el <strong>mensaje</strong> del commit. Si no la pones, Git abre un editor para que lo escribas.</p>
+<p>Atajo: <code>git commit -am "mensaje"</code> prepara y guarda <strong>los archivos que ya estaban en el historial</strong> (no incluye archivos nuevos).</p>
+<h3><code>git log</code> — ver el historial</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git log               # versión completa: autor, fecha, mensaje, hash
+git log --oneline     # una línea por commit (la más cómoda)
+</code></pre>
+<p>Ejemplo:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>e2702c8 Corrige la ayuda familiar (50 euros)
+f969829 Corrige el límite de la retención del 20 %
+dc29136 Corrige las horas extra (160 en vez de 161)
+8cf17b8 Añade test_nomina.py
+c4c4e2d Añade nomina.py con la función calcular_nomina
+</code></pre>
+<p>Cada commit tiene un <strong>identificador (hash)</strong>, que son esas letras y números (<code>e2702c8</code>). Es único y sirve para referirte a ese commit. Si el historial es largo y se queda "pegado" en pantalla, sal con la tecla <code>q</code>.</p>
+<h3><code>git diff</code> — ver qué ha cambiado</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git diff              # cambios que aún NO has preparado
+git diff --staged     # cambios que ya has preparado con git add
+git show              # el último commit y lo que cambió
+</code></pre>
+<p>En la salida, las líneas con <code>-</code> (rojo) son las que se quitan y las líneas con <code>+</code> (verde) son las que se añaden:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>-        extra = horas - 161
++        extra = horas - 160
+</code></pre>
+<h2>5. Un buen mensaje de commit</h2>
+<p>El mensaje es lo que te permitirá entender el historial dentro de tres meses. Reglas:</p>
+<ul>
+<li>Escríbelo en <strong>imperativo</strong>, como una orden: "Añade", "Corrige", "Elimina", "Cambia".</li>
+<li>Que describa <strong>qué hace el commit</strong>, de forma corta (una línea).</li>
+<li><strong>Un commit = un propósito.</strong> No mezcles tres cosas distintas en uno.</li>
+</ul>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">❌ Mal</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">✅ Bien</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cambios</code></td>
+<td><code>Corrige las horas extra (160 en vez de 161)</code></td>
+</tr>
+<tr>
+<td><code>arreglado</code></td>
+<td><code>Corrige el límite de la retención del 20 %</code></td>
+</tr>
+<tr>
+<td><code>asdf</code></td>
+<td><code>Añade test_nomina.py</code></td>
+</tr>
+<tr>
+<td><code>he hecho muchas cosas</code></td>
+<td><code>Añade README con instrucciones</code></td>
+</tr>
+</tbody>
+</table>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Commits pequeños y frecuentes</strong></p><p>Es mejor hacer muchos commits pequeños que uno gigante al final. Si algo falla, sabrás exactamente qué commit lo causó, y será fácil deshacerlo.</p></div>
+<div style="background:#fff4e5;border-left:5px solid #fd7e14;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⚠️ Si ves caracteres raros en las tildes</strong></p><p>En algunas terminales de Windows, las tildes y la ñ de los mensajes pueden verse mal. No es grave. Si te pasa, puedes escribir los mensajes <strong>sin tildes</strong> (por ejemplo "Anade") o usar el panel de Git de VS Code, que no tiene este problema.</p></div>
+<h2>6. La rama principal: <code>main</code></h2>
+<p>Cuando haces tu primer commit estás en la rama principal. Hoy se llama <strong><code>main</code></strong> (en tutoriales antiguos verás <code>master</code>, es lo mismo). Si tu repositorio se creó con <code>master</code>, lo renombras así:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git branch -M main
+</code></pre>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Comprueba lo que has aprendido</strong></p><ol>
+<li>¿Cuáles son las tres zonas de Git y qué comando mueve un cambio de una a la siguiente?</li>
+<li>¿Qué diferencia hay entre <code>git add</code> y <code>git commit</code>?</li>
+<li>¿Para qué sirve <code>git status</code>?</li>
+<li>Escribe dos mensajes de commit buenos y dos malos para un cambio que corrige un error en una función.</li>
+</ol></div>

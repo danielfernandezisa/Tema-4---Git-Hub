@@ -1,0 +1,95 @@
+<h1>Tema 4 · Control de versiones con Git y GitHub</h1>
+<p><em>Entornos de Desarrollo (0487) · 1º DAM</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 De qué va este tema</strong></p><p>Vas a aprender a <strong>llevar el historial de un proyecto con Git</strong> y a <strong>trabajar en equipo con GitHub</strong>: la herramienta que usa prácticamente toda empresa de desarrollo. Para ello usarás el proyecto <code>nomina</code> del Tema 3: cada arreglo y cada mejora quedará guardado en un historial real que subirás a tu cuenta de GitHub.</p></div>
+<h2>Qué serás capaz de hacer al terminar</h2>
+<ol>
+<li>Explicar qué es el control de versiones y la diferencia entre <strong>Git</strong> y <strong>GitHub</strong>.</li>
+<li>Crear y mantener un repositorio local: <code>init</code>, <code>add</code>, <code>commit</code>, <code>log</code>, <code>.gitignore</code>.</li>
+<li>Deshacer cambios con seguridad: <code>restore</code>, <code>amend</code>, <code>revert</code>.</li>
+<li>Conectar tu repositorio con GitHub y sincronizarlo: <code>push</code>, <code>pull</code>, <code>clone</code>.</li>
+<li>Trabajar con <strong>ramas</strong> y resolver un <strong>conflicto</strong> de fusión.</li>
+<li>Colaborar con <strong>issues</strong> y <strong>Pull Requests</strong>, y revisar el código de un compañero.</li>
+<li>Ejecutar tus tests automáticamente con <strong>GitHub Actions</strong>.</li>
+</ol>
+<h2>Qué necesitas</h2>
+<ul>
+<li>Un ordenador con <strong>Git</strong>, <strong>VS Code</strong> y <strong>Python</strong> instalados (instalamos Git en la parte 2).</li>
+<li>Una cuenta de <strong>GitHub</strong> (la creamos en la parte 1).</li>
+<li>Los archivos <code>nomina.py</code> y <code>test_nomina.py</code> (los tienes en Moodle).</li>
+</ul>
+<h2>Cómo está organizado</h2>
+<p>El tema tiene <strong>8 partes</strong>. Cada parte tiene <strong>dos páginas</strong>: unos <strong>apuntes</strong> y unos <strong>ejercicios</strong>.</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Parte</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Contenido</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Qué entregas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Qué es el control de versiones? Git y GitHub</td>
+<td>URL de tu perfil + respuestas</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Instalación y configuración de Git</td>
+<td>Salidas de los comandos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flujo local: <code>init</code>, <code>add</code>, <code>commit</code></td>
+<td><code>git log</code> con 5 commits</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Deshacer cambios y <code>.gitignore</code></td>
+<td><code>git log</code> con 9 commits</td>
+</tr>
+<tr>
+<td>5</td>
+<td>GitHub: el repositorio remoto</td>
+<td>URL del repositorio</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ramas y conflictos</td>
+<td><code>git log --graph</code> + capturas</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Colaboración: Issues y Pull Requests</td>
+<td>URL del issue y de los PR</td>
+</tr>
+<tr>
+<td>8</td>
+<td>GitHub Actions y cierre</td>
+<td>Capturas del workflow</td>
+</tr>
+<tr>
+<td><strong>Final</strong></td>
+<td><strong>Tu repositorio completo</strong></td>
+<td><strong>URL del repositorio</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Cómo trabajar cada parte</h2>
+<ol>
+<li><strong>Lee los apuntes</strong> y prueba los comandos tal y como los ves.</li>
+<li>Haz los <strong>ejercicios en orden</strong>. Cada ejercicio parte del resultado del anterior.</li>
+<li><strong>Entrega</strong> en Moodle lo que se pide al final de los ejercicios.</li>
+</ol>
+<div style="background:#fff4e5;border-left:5px solid #fd7e14;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⚠️ Este tema es acumulativo</strong></p><p>Trabajas siempre sobre <strong>el mismo repositorio</strong> (<code>nomina-git</code>). Si te saltas una parte, la siguiente no te saldrá igual. Si te atascas, <strong>pregunta</strong> antes de seguir.</p></div>
+<h2>Cinco consejos para no perderte</h2>
+<ul>
+<li>Escribe <code>git status</code> <strong>muy a menudo</strong>. Te dice dónde estás y qué hacer.</li>
+<li><strong>Lee los mensajes</strong> que te da Git: casi siempre explican qué pasa y cómo arreglarlo.</li>
+<li>Haz <strong>commits pequeños</strong>, con un mensaje claro.</li>
+<li>Los errores son normales y casi todos tienen arreglo. <strong>No borres la carpeta</strong> para empezar de cero sin preguntar.</li>
+<li>Nunca subas contraseñas ni tokens a un repositorio.</li>
+</ul>
+<h2>Evaluación</h2>
+<p>La nota del tema se obtiene de <strong>tu repositorio <code>nomina-git</code></strong> (ver <em>Entrega final</em>), con una rúbrica de 5 criterios sobre 10 puntos: repositorio y commits, remoto y README, ramas, colaboración y automatización.</p>

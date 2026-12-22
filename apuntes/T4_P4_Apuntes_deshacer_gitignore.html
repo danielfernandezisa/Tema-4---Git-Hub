@@ -1,0 +1,148 @@
+<h1>Parte 4 · Deshacer cambios y el archivo .gitignore</h1>
+<p><em>Tema 4 · Apuntes</em></p>
+<hr>
+<div style="background:#f1f3f5;border-left:5px solid #495057;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>🎯 Objetivos de esta parte</strong></p><ul>
+<li>Saber deshacer cambios en cada una de las zonas de Git.</li>
+<li>Corregir el último commit y anular un commit anterior de forma segura.</li>
+<li>Evitar que archivos innecesarios o peligrosos se suban con <code>.gitignore</code>.</li>
+</ul></div>
+<h2>1. Regla de oro</h2>
+<blockquote>
+<p>Lo que <strong>has guardado en un commit</strong> es muy difícil de perder en Git. Lo que <strong>no has guardado</strong> (cambios sin commit) <strong>sí se puede perder</strong> para siempre.</p>
+</blockquote>
+<p>Por eso conviene hacer commits a menudo. Y por eso hay que tener cuidado con los comandos que descartan cambios.</p>
+<h2>2. ¿Qué quiero deshacer?</h2>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Quiero...</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Comando</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Seguro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Descartar</strong> los cambios de un archivo que aún no he preparado y volver a la última versión guardada</td>
+<td><code>git restore archivo.py</code></td>
+<td>⚠️ <strong>No tiene vuelta atrás</strong></td>
+</tr>
+<tr>
+<td><strong>Sacar un archivo del área de preparación</strong> (deshacer un <code>git add</code>) sin perder los cambios</td>
+<td><code>git restore --staged archivo.py</code></td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Corregir el mensaje</strong> (o añadir un archivo olvidado) del <strong>último commit</strong></td>
+<td><code>git commit --amend -m "Nuevo mensaje"</code></td>
+<td>✅ solo si aún <strong>no has hecho push</strong></td>
+</tr>
+<tr>
+<td><strong>Anular un commit ya hecho</strong> creando otro commit que lo contrarresta</td>
+<td><code>git revert &lt;hash&gt;</code></td>
+<td>✅ también tras hacer push</td>
+</tr>
+</tbody>
+</table>
+<h3><code>git restore</code>: descartar cambios</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git restore nomina.py
+</code></pre>
+<p>El archivo vuelve a como estaba en el último commit. <strong>Los cambios que habías hecho se pierden</strong>, no van a ninguna papelera.</p>
+<h3><code>git restore --staged</code>: quitar del área de preparación</h3>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git add nomina.py
+git restore --staged nomina.py
+</code></pre>
+<p>El archivo sigue modificado, pero ya no está preparado para el commit.</p>
+<h3><code>git commit --amend</code>: corregir el último commit</h3>
+<p>Te has equivocado en el mensaje ("Añde notas")... o se te ha olvidado un archivo:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git commit --amend -m &quot;Añade notas&quot;
+</code></pre>
+<div style="background:#fdeaea;border-left:5px solid #dc3545;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⛔ Nunca uses <code>--amend</code> en un commit que ya has subido con push</strong></p><p><code>--amend</code> <strong>reescribe</strong> el commit (le cambia el hash). Si ya lo has subido a GitHub, tu historial y el de GitHub dejarán de coincidir y tendrás problemas.</p></div>
+<h3><code>git revert</code>: anular un commit con seguridad</h3>
+<p><code>revert</code> <strong>no borra</strong> el commit antiguo: crea un commit <strong>nuevo</strong> que hace lo contrario. El historial queda completo y honesto.</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git log --oneline            # localiza el hash del commit a anular
+git revert 2030c80           # (usa el hash de tu commit)
+</code></pre>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code>Antes:     A ── B ── C(commit malo)
+Después:   A ── B ── C ── C'(revert: deshace C)
+</code></pre>
+<p>Git abrirá el editor para el mensaje; guarda y cierra la pestaña. (Para no abrir editor: <code>git revert --no-edit &lt;hash&gt;</code>).</p>
+<div style="background:#fff4e5;border-left:5px solid #fd7e14;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⚠️ Un comando peligroso que existe</strong></p><p><code>git reset --hard</code> borra cambios sin avisar y puede hacer desaparecer commits. <strong>No lo uses</strong> mientras estás aprendiendo, a menos que tu profesor te lo indique.</p></div>
+<h2>3. El archivo <code>.gitignore</code></h2>
+<p>Hay archivos que <strong>no deben estar en el repositorio</strong>:</p>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Qué</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__pycache__/</code> y <code>*.pyc</code></td>
+<td>Los genera Python automáticamente. Ensucian el historial y cada ordenador genera los suyos</td>
+</tr>
+<tr>
+<td><code>.venv/</code> (entornos virtuales)</td>
+<td>Son enormes y se pueden recrear</td>
+</tr>
+<tr>
+<td><code>.env</code>, claves, contraseñas, tokens</td>
+<td><strong>Peligrosos</strong>: cualquiera que vea el repositorio los vería</td>
+</tr>
+<tr>
+<td>Carpetas de tu editor (<code>.idea/</code>, <code>.vscode/</code> si son personales)</td>
+<td>Son preferencias tuyas</td>
+</tr>
+</tbody>
+</table>
+<p>Para decírselo a Git se crea un archivo llamado <strong><code>.gitignore</code></strong> (con el punto delante) en la carpeta raíz del proyecto:</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code># Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secretos
+.env
+</code></pre>
+<h3>Cómo se escribe</h3>
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;margin:8px 0">
+<thead>
+<tr>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Línea</th>
+<th style="background:#e9ecef;text-align:left;border:1px solid #adb5bd">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code># texto</code></td>
+<td>Comentario</td>
+</tr>
+<tr>
+<td><code>*.pyc</code></td>
+<td>Ignora todos los archivos terminados en <code>.pyc</code></td>
+</tr>
+<tr>
+<td><code>carpeta/</code></td>
+<td>Ignora esa carpeta entera</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>Ignora ese archivo</td>
+</tr>
+<tr>
+<td><code>!importante.txt</code></td>
+<td>Excepción: este sí se sube</td>
+</tr>
+</tbody>
+</table>
+<p>El propio <code>.gitignore</code> <strong>sí</strong> se sube al repositorio, para que todo el equipo use las mismas reglas.</p>
+<div style="background:#fff4e5;border-left:5px solid #fd7e14;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>⚠️ <code>.gitignore</code> solo afecta a archivos que Git aún no gestiona</strong></p><p>Si ya hiciste commit de un archivo y luego lo añades al <code>.gitignore</code>, Git lo seguirá vigilando. Para dejar de seguirlo (sin borrarlo de tu disco):</p>
+<pre style="background:#f4f4f4;border:1px solid #d0d7de;padding:10px;border-radius:4px;overflow-x:auto;white-space:pre-wrap"><code class="language-bash">git rm --cached archivo
+</code></pre></div>
+<p>Existen plantillas ya hechas para cada lenguaje. La de Python está en el repositorio <a href="https://github.com/github/gitignore">github.com/github/gitignore</a> (archivo <code>Python.gitignore</code>).</p>
+<div style="background:#e8f7ee;border-left:5px solid #198754;padding:8px 14px;margin:12px 0;border-radius:3px"><p style="margin:0 0 6px 0"><strong>💡 Comprueba lo que has aprendido</strong></p><ol>
+<li>Has modificado un archivo y quieres volver a la versión guardada. ¿Qué comando usas y qué riesgo tiene?</li>
+<li>¿En qué se diferencia <code>git revert</code> de borrar el commit?</li>
+<li>¿Por qué no hay que usar <code>git commit --amend</code> después de un <code>push</code>?</li>
+<li>¿Por qué nunca debe subirse un archivo <code>.env</code> a un repositorio público?</li>
+</ol></div>
