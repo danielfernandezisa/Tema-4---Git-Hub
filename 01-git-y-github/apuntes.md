@@ -2,7 +2,7 @@
 
 *Tema 4 · Apuntes*
 
-> [!NOTE]
+
 > **Objetivos de esta parte**
 >
 > - Entender para qué sirve un sistema de control de versiones.
@@ -106,7 +106,7 @@ Trabajas en tu ordenador con Git, y cuando quieres compartir o guardar en la nub
 - Lo usarás en el resto del ciclo: Programación, Acceso a Datos, proyecto final...
 - Permite **automatizar las pruebas** que has aprendido en el Tema 3 (lo veremos en la última parte).
 
-> [!TIP]
+
 > **Comprueba lo que has aprendido**
 >
 > 1. ¿Qué cuatro cosas recuerda un sistema de control de versiones de cada cambio?
