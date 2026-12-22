@@ -2,8 +2,7 @@
 
 *Tema 4 · ¿Qué es el control de versiones? Git y GitHub*
 
-> [!NOTE]
-> **🎯 Qué vas a hacer**
+> Qué vas a hacer**
 >
 > Crear tu cuenta de GitHub, explorar un proyecto real y comprobar que has entendido los conceptos.
 
@@ -37,8 +36,8 @@ Contesta con tus palabras, en 2-3 líneas cada una:
 3. Pon **dos situaciones** de tu vida de estudiante en las que un control de versiones te habría ahorrado un problema.
 4. Escribe una definición de **commit**, **repositorio** y **remoto**.
 
-> [!IMPORTANT]
-> **📤 Qué entregar en Moodle**
+> 
+> **Qué entregar en Moodle**
 >
 > Un texto con:
 > 1. La **URL de tu perfil** de GitHub (`https://github.com/tu-usuario`).
