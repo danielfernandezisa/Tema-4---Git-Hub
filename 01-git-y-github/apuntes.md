@@ -3,7 +3,7 @@
 *Tema 4 · Apuntes*
 
 > [!NOTE]
-> **🎯 Objetivos de esta parte**
+> **Objetivos de esta parte**
 >
 > - Entender para qué sirve un sistema de control de versiones.
 > - Distinguir **Git** de **GitHub** (no son lo mismo).
